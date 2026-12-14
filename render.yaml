@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: whatsup-ai-backend
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: GROQ_API_KEY
+        sync: false
+      - key: APP_API_TOKEN
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: DATA_DIR
+        value: /var/data
+    disk:
+      name: whatsup-ai-queue
+      mountPath: /var/data
+      sizeGB: 1
